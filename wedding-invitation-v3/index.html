@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0E473E">
+<title>Wedding Invitation</title>
+<meta name="claude:search" content="A Sri Lankan Poruwa wedding invitation with an opening envelope, music, falling snow, a countdown and location, in Sinhala and English.">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Sinhala:wght@400;600;700&family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0E473E;--deep:#0a3830;--lift:#155a4e;--gold:#d8b877;--gold-l:#f3dfae;--ink:#f4f8f2;
+--serif:'Playfair Display','Noto Serif Sinhala',Georgia,serif;--sans:'Montserrat','Noto Serif Sinhala',system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;background:var(--bg)}
+body{font-family:var(--sans);color:var(--ink);background:var(--bg);overflow-x:hidden;line-height:1.7;text-align:center}
+html[lang=si] body{--serif:'Noto Serif Sinhala','Playfair Display',serif;--sans:'Noto Serif Sinhala','Montserrat',sans-serif;line-height:1.9}
+body.locked{overflow:hidden}
+[hidden]{display:none!important}
+h1,h2,h3{font-family:var(--serif);color:var(--gold-l);line-height:1.4;text-wrap:balance}
+h2{font-size:1.7rem}
+svg{display:block;margin-inline:auto}
+button,.btn{font-family:var(--sans);font-size:.85rem;font-weight:600;cursor:pointer;min-height:46px;padding:10px 22px;border-radius:40px;border:1px solid var(--gold);background:transparent;color:var(--gold-l);text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+button:focus-visible,a:focus-visible{outline:3px solid #fff;outline-offset:2px}
+#lang{position:fixed;z-index:60;top:calc(8px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);display:flex;background:var(--deep);border:1px solid var(--gold);border-radius:30px;padding:3px;white-space:nowrap}
+#lang button{min-height:32px;padding:2px 14px;border:0;font-size:.78rem}
+#lang button[aria-pressed=true]{background:var(--gold);color:var(--deep)}
+#music{position:fixed;z-index:60;right:12px;bottom:calc(72px + env(safe-area-inset-bottom));width:50px;height:50px;min-height:50px;padding:0;border-radius:50%;background:var(--deep);display:none}
+#music.show{display:inline-flex}
+.bars{display:flex;gap:3px;align-items:flex-end;height:20px}
+.bars i{width:3px;height:6px;background:var(--gold-l);border-radius:2px}
+.playing .bars i{animation:eq .9s ease-in-out infinite alternate}
+.bars i:nth-child(2){animation-delay:-.5s}.bars i:nth-child(3){animation-delay:-.25s}.bars i:nth-child(4){animation-delay:-.7s}
+@keyframes eq{to{height:20px}}
+nav{position:fixed;z-index:55;left:50%;transform:translateX(-50%);bottom:calc(10px + env(safe-area-inset-bottom));display:none;width:min(94vw,380px);background:var(--deep);border:1px solid var(--gold);border-radius:40px;padding:3px 6px}
+nav.show{display:flex}
+nav button{flex:1;min-height:44px;padding:0;border:0}
+nav button.on{background:var(--lift)}
+nav svg{width:21px;height:21px;fill:none;stroke:var(--gold-l);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+#snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:45}
+
+/* leaf borders on every page */
+section,#cover{position:relative;overflow:hidden}
+.edge{position:absolute;top:0;bottom:0;width:30px;background:var(--vine) repeat-y;background-size:30px 150px;pointer-events:none}
+.edge.l{left:0}.edge.r{right:0;transform:scaleX(-1)}
+.corner{position:absolute;width:clamp(96px,28vw,180px);pointer-events:none}
+.tl{top:0;left:0}.tr{top:0;right:0;transform:scaleX(-1)}.bl{bottom:0;left:0;transform:scaleY(-1)}.br{bottom:0;right:0;transform:scale(-1)}
+
+#cover{position:fixed;inset:0;z-index:40;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:64px 30px 40px;background:radial-gradient(circle at 50% 48%,var(--lift),var(--bg) 65%);transition:opacity 1.1s,visibility 1.1s}
+#cover.gone{opacity:0;visibility:hidden}
+#cover h1{font-size:clamp(1.3rem,5.8vw,1.9rem);max-width:420px;transition:opacity .5s;position:relative}
+#guest{font-family:var(--serif);font-size:1.15rem;position:relative;transition:opacity .5s;overflow-wrap:anywhere}
+.env{position:relative;width:min(92vw,460px,78vh);aspect-ratio:10/7.6;perspective:1200px;margin-top:8px;flex:none}
+.env-in{position:relative;width:100%;height:100%;transition:transform 1.4s}
+.env-back,.env-front,.env-flap,.env-card{position:absolute}
+.env-back{inset:0;background:#06302a;border:1px solid var(--gold);border-radius:8px;box-shadow:0 24px 50px #0008}
+.env-card{left:6%;right:6%;top:5%;height:90%;z-index:2;background:var(--lift);border:2px solid var(--gold);outline:1px solid var(--gold);outline-offset:-8px;border-radius:6px;padding:16px 12px;line-height:1.5;transition:transform 1.5s cubic-bezier(.3,.8,.3,1) .85s}
+.env-card b{display:block;font-family:var(--serif);color:var(--gold-l);font-size:1.15rem}
+.env-card svg{width:64px;height:46px}
+.env-front{inset:0;width:100%;height:100%;z-index:3}
+.env-flap{left:0;top:0;width:100%;height:56%;transform-origin:top;transform-style:preserve-3d;transition:transform 1s ease-in-out;z-index:4}
+.env-flap svg{position:absolute;inset:0;width:100%;height:100%;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.env-flap .inside{transform:rotateX(180deg)}
+#openBtn{position:absolute;z-index:6;left:50%;top:50%;translate:-50% -50%;width:clamp(116px,34vw,142px);aspect-ratio:1;border-radius:50%;padding:10px;text-align:center;line-height:1.5;color:#12342c;font-weight:700;border:3px double #8c7038;background:radial-gradient(circle at 35% 30%,#fff1c4,#d8b877 65%,#a8854a);animation:pulse 2.2s ease-in-out infinite}
+@keyframes pulse{50%{scale:1.07;box-shadow:0 0 0 12px #d8b87733}}
+.open .env-flap{transform:rotateX(180deg);z-index:1;transition:transform 1s ease-in-out,z-index 0s .5s}
+.open .env-card{transform:translateY(-52%)}
+.open .env-in{transform:translateY(22%)}
+#cover.opening h1,#cover.opening #guest{opacity:0}
+#cover.opening #openBtn{opacity:0;animation:none;pointer-events:none;transition:opacity .4s}
+
+section{min-height:100vh;min-height:100svh;padding:74px 40px 104px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px}
+.col{position:relative;width:100%;max-width:480px;display:flex;flex-direction:column;align-items:center;gap:14px}
+.vine{width:100%;max-width:300px;height:34px}
+.lotus{width:92px;height:62px}
+.photo{display:block;width:100%;height:auto;filter:drop-shadow(0 14px 22px #0009) drop-shadow(0 0 18px #f3dfae33);animation:float 7s ease-in-out infinite}
+@keyframes float{50%{translate:0 -8px}}
+.name{font-family:var(--serif);font-size:1.8rem;color:var(--gold-l);overflow-wrap:anywhere;line-height:1.4}
+.parents{font-size:.85rem}
+.lead{font-weight:600;color:var(--gold);font-size:.95rem}
+.big{font-family:var(--serif);font-size:1.4rem;color:var(--gold-l)}
+.reveal>*{opacity:0;transform:translateY(20px);transition:opacity 1.1s,transform 1.1s}
+.reveal.in>*{opacity:1;transform:none}
+.reveal.in>*:nth-child(2){transition-delay:.15s}.reveal.in>*:nth-child(3){transition-delay:.3s}.reveal.in>*:nth-child(4){transition-delay:.45s}.reveal.in>*:nth-child(n+5){transition-delay:.6s}
+.rod{width:100%;max-width:340px;height:18px;border-radius:12px;background:linear-gradient(#fff0c4,#d8b877 45%,#8c7038);box-shadow:0 5px 12px #0006}
+.fold{width:100%;display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows 1.6s,visibility 0s 1.6s}
+.fold>div{overflow:hidden;min-height:0}
+.unrolled .fold{grid-template-rows:1fr;visibility:visible;transition:grid-template-rows 1.6s}
+.fold .body{display:flex;flex-direction:column;align-items:center;gap:14px;padding:6px 0 18px}
+.pull{border:0;flex-direction:column;position:relative;touch-action:none;padding:0 34px}
+.pull .tassel{width:40px;height:100px;margin-top:-16px}
+.pull .hand{position:absolute;width:40px;left:calc(50% + 14px);top:22px;margin:0;animation:tug 1.6s ease-in-out infinite}
+@keyframes tug{50%{translate:0 20px}}
+.unrolled .pull{display:none}
+.count{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;width:100%;max-width:340px}
+.count div{border:1px solid var(--gold);border-radius:50% 50% 14px 14px/34% 34% 14px 14px;padding:14px 0 8px}
+.count b{display:block;font-family:'Playfair Display',serif;font-size:1.6rem;color:var(--gold-l);font-variant-numeric:tabular-nums}
+.count span{font-size:.66rem}
+.row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.art{width:100%;max-width:340px}
+dl{display:grid;grid-template-columns:auto auto;gap:6px 16px;text-align:left}
+dt{color:var(--gold);font-weight:600}
+dd{overflow-wrap:anywhere}
+textarea{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--deep);border:1px solid var(--gold);border-radius:18px;padding:14px;resize:vertical}
+#friendList{list-style:none;width:100%}
+#friendList li{display:flex;flex-direction:column;align-items:center;gap:8px;padding:14px 0;border-bottom:1px solid #d8b87766;overflow-wrap:anywhere}
+#toast{position:fixed;z-index:70;left:50%;bottom:136px;transform:translateX(-50%);background:var(--gold-l);color:var(--deep);border-radius:30px;padding:9px 20px;font-size:.85rem;opacity:0;pointer-events:none;transition:.3s;white-space:nowrap}
+#toast.show{opacity:1}
+@media (max-height:640px){#cover{gap:6px;padding-top:54px;padding-bottom:12px}.env{width:min(80vw,300px)}#openBtn{width:108px;font-size:.72rem}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}.reveal>*{opacity:1;transform:none}}
+</style>
+</head>
+<body class="locked">
+<div id="lang" role="group" aria-label="Language / භාෂාව"><button data-lang="si" lang="si">සිංහල</button><button data-lang="en" lang="en">English</button></div>
+<canvas id="snow" aria-hidden="true"></canvas>
+
+<div id="cover">
+  <div class="edge l"></div><div class="edge r"></div>
+  <svg class="corner tl" data-art="corner"></svg><svg class="corner tr" data-art="corner"></svg><svg class="corner bl" data-art="corner"></svg><svg class="corner br" data-art="corner"></svg>
+  <h1 data-i="await"></h1>
+  <p id="guest" data-guest hidden></p>
+  <div class="env" id="env">
+    <div class="env-in">
+      <div class="env-back"></div>
+      <div class="env-card"><svg data-art="lotus"></svg><b data-i="invTitle"></b><p data-i="poruwa"></p><p data-d></p></div>
+      <svg class="env-front" viewBox="0 0 100 76" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 1L52 42 0 76Z" fill="#176255" stroke="#d8b877" stroke-width=".4"/><path d="M100 1L48 42 100 76Z" fill="#176255" stroke="#d8b877" stroke-width=".4"/>
+        <path d="M0 76L45 39Q50 35 55 39L100 76Z" fill="#1b6f60" stroke="#d8b877" stroke-width=".7"/><g id="envArt"></g>
+      </svg>
+      <div class="env-flap">
+        <svg viewBox="0 0 100 44" preserveAspectRatio="none"><path d="M0 0H100L55 41Q50 45 45 41Z" fill="#1d7665" stroke="#d8b877" stroke-width=".9"/><path d="M7 3H93L50 38Z" fill="none" stroke="#f3dfae" stroke-width=".4" stroke-dasharray="1.5 1"/></svg>
+        <svg class="inside" viewBox="0 0 100 44" preserveAspectRatio="none"><path d="M0 44H100L55 3Q50 -1 45 3Z" fill="#06302a" stroke="#d8b877" stroke-width=".8"/></svg>
+      </div>
+    </div>
+    <button id="openBtn" data-i="open"></button>
+  </div>
+</div>
+
+<main id="main" inert>
+<section id="invite">
+  <div class="edge l"></div><div class="edge r"></div><svg class="corner tl" data-art="corner"></svg><svg class="corner tr" data-art="corner"></svg>
+  <div class="col reveal">
+    <svg class="lotus" data-art="lotus"></svg>
+    <p class="big" data-guest hidden></p>
+    <p class="lead" data-i="families"></p>
+    <img class="photo" src="photos/wedding-1.webp" data-alt="alt1" alt="" style="max-width:340px">
+    <p data-i="inviteMsg"></p>
+    <div class="col" id="names">
+      <div><div class="name" data-f="groom.name"></div><p class="parents" data-parents="groom"></p></div>
+      <div class="big">&amp;</div>
+      <div><div class="name" data-f="bride.name"></div><p class="parents" data-parents="bride"></p></div>
+    </div>
+    <svg class="vine" data-art="vine"></svg>
+  </div>
+</section>
+
+<section id="date">
+  <div class="edge l"></div><div class="edge r"></div><svg class="corner tl" data-art="corner"></svg><svg class="corner tr" data-art="corner"></svg>
+  <div class="col" id="scroll">
+    <h2 data-i="saveDate"></h2>
+    <p data-i="pullHint"></p>
+    <div class="rod"></div>
+    <div class="fold"><div><div class="body">
+      <p class="big" data-d></p>
+      <p data-time></p>
+      <img class="photo" src="photos/wedding-2.webp" data-alt="alt2" alt="" style="max-width:270px">
+      <div class="count" role="timer">
+        <div><b id="cd">--</b><span data-i="days"></span></div><div><b id="ch">--</b><span data-i="hours"></span></div><div><b id="cm">--</b><span data-i="mins"></span></div><div><b id="cs">--</b><span data-i="secs"></span></div>
+      </div>
+      <p id="arrived" class="lead" data-i="arrived" hidden></p>
+      <div class="row"><a class="btn" id="gcal" target="_blank" rel="noopener" data-i="gcal"></a><button id="ics" data-i="ics"></button></div>
+    </div></div></div>
+    <div class="rod"></div>
+    <button class="pull" id="pull">
+      <svg class="tassel" viewBox="0 0 40 110" aria-hidden="true"><path d="M20 0V52" stroke="#d8b877" stroke-width="2.5"/><circle cx="20" cy="58" r="9" fill="#d8b877"/><path d="M13 65Q4 88 7 108M17 67L14 108M20 67V110M23 67L26 108M27 65Q36 88 33 108" stroke="#f3dfae" stroke-width="3" fill="none" stroke-linecap="round"/></svg>
+      <svg class="hand" viewBox="0 0 40 50" aria-hidden="true"><path d="M13 27V6q0-4 4-4t4 4v17l3-2q4-1 4 3q4-2 5 2q5-1 5 4v8q0 11-11 11h-4q-6 0-9-6l-8-13q0-6 7-1z" fill="#fde5cd" stroke="#8c6a50" stroke-width="1.6"/></svg>
+      <span data-i="tap"></span>
+    </button>
+  </div>
+</section>
+
+<section id="poruwa">
+  <div class="edge l"></div><div class="edge r"></div><svg class="corner tl" data-art="corner"></svg><svg class="corner tr" data-art="corner"></svg><svg class="corner bl" data-art="corner"></svg><svg class="corner br" data-art="corner"></svg>
+  <div class="col reveal">
+    <h2 data-i="poruwa"></h2>
+    <svg class="art" data-art="poruwa"></svg>
+    <p data-i="poruwaMsg"></p>
+    <dl id="details"></dl>
+    <svg class="vine" data-art="vine"></svg>
+  </div>
+</section>
+
+<section id="place">
+  <div class="edge l"></div><div class="edge r"></div><svg class="corner tl" data-art="corner"></svg><svg class="corner tr" data-art="corner"></svg>
+  <div class="col reveal">
+    <h2 data-i="location"></h2>
+    <svg viewBox="0 0 320 180" style="width:100%;max-width:360px;border-radius:160px 160px 16px 16px;border:2px solid var(--gold)" role="img" data-alt="altMap">
+      <rect width="320" height="180" fill="#155a4e"/><path d="M0 130Q70 100 130 140T320 118V180H0Z" fill="#2a7f86"/>
+      <path d="M-10 60Q90 90 160 80T330 40M70-10Q60 90 120 190M240-10Q210 80 260 190" stroke="#d8b877" stroke-width="6" fill="none" opacity=".7"/>
+      <path d="M160 112C140 86 137 78 137 68a23 23 0 0 1 46 0c0 10-3 18-23 44z" fill="#f3dfae" stroke="#8c7038" stroke-width="2"/><circle cx="160" cy="67" r="9" fill="#0E473E"/>
+    </svg>
+    <h3 data-f="venue.name"></h3>
+    <p data-f="venue.address"></p>
+    <p id="soon" data-i="soon"></p>
+    <p id="mapHint" data-i="mapHint" hidden></p>
+    <div class="row"><a class="btn" id="dir" target="_blank" rel="noopener" data-i="directions"></a><button id="copy" data-i="copy"></button></div>
+  </div>
+</section>
+
+<section id="friends">
+  <div class="edge l"></div><div class="edge r"></div><svg class="corner tl" data-art="corner"></svg><svg class="corner tr" data-art="corner"></svg>
+  <div class="col">
+    <h2 data-i="friendsTitle"></h2>
+    <p data-i="friendsHint"></p>
+    <textarea id="friendNames" rows="6" data-label="friendsTitle"></textarea>
+    <button id="makeLinks" data-i="make"></button>
+    <ul id="friendList"></ul>
+  </div>
+</section>
+
+<section id="end">
+  <div class="edge l"></div><div class="edge r"></div><svg class="corner tl" data-art="corner"></svg><svg class="corner tr" data-art="corner"></svg>
+  <div class="col reveal">
+    <h2 data-i="cantWait"></h2>
+    <img class="photo" src="photos/wedding-3.webp" data-alt="alt3" alt="" style="max-width:300px">
+    <p class="name" id="couple"></p>
+    <p data-i="closing"></p>
+    <svg class="lotus" data-art="lotus"></svg>
+  </div>
+</section>
+</main>
+
+<nav id="nav"></nav>
+<button id="music" aria-pressed="false"><span class="bars"><i></i><i></i><i></i><i></i></span></button>
+<div id="toast" role="status"></div>
+<audio id="song" loop preload="auto" src="song.mp3"></audio>
+
+<script>
+/* =====================================================================
+   ✏️  WEDDING DETAILS: type between the quote marks. Empty ones stay hidden.
+   en = English spelling, si = Sinhala spelling.
+   ===================================================================== */
+const CONFIG = {
+  defaultLang: "en",
+  date: "2027-07-18",      // year-month-day
+  time: "",                // nakath time, 24-hour, e.g. "09:18"
+  groom: { name:{en:"",si:""}, father:{en:"",si:""}, mother:{en:"",si:""} },
+  bride: { name:{en:"",si:""}, father:{en:"",si:""}, mother:{en:"",si:""} },
+  venue: { name:{en:"",si:""}, address:{en:"",si:""} },
+  mapsUrl: "https://maps.app.goo.gl/KRgh3uFq4Rv4PsnZ6",
+  siteUrl: "https://kalindumalsika39-afk.github.io/our-wedding/wedding-invitation/",  // used for friends' links
+  dress: {en:"",si:""},
+  colour: {en:"",si:""}
+};
+
+const T={
+en:{await:"A Special Invitation Awaits You",open:"OPEN INVITATION",invTitle:"Wedding Invitation",poruwa:"Poruwa Ceremony",dear:"Dear",
+families:"Together with their families",inviteMsg:"With joyful hearts, we warmly invite you to join us and bless our union as we begin our life together.",
+saveDate:"Save the Date",pullHint:"Pull the tassel to see our day",tap:"Tap or pull",nakath:"Auspicious time",days:"Days",hours:"Hours",mins:"Minutes",secs:"Seconds",arrived:"The joyful day has arrived!",gcal:"Add to Google Calendar",ics:"Download calendar file",
+poruwaMsg:"Join us as we step onto the Poruwa and begin our new life with your blessings.",lDate:"Date",lTime:"Time",lVenue:"Venue",lDress:"Dress code",lColour:"Theme colour",
+location:"Wedding Location",mapHint:"Tap Get Directions to see the venue on Google Maps.",friendsTitle:"Invite Your Friends",friendsHint:"Type one name on each line, then make their personal links.",make:"Make links",send:"Send on WhatsApp",copyLink:"Copy link",noNames:"Type a name first",linkCopied:"Link copied",inviteText:"you are invited to our wedding",soon:"The venue will be shared soon.",directions:"GET DIRECTIONS",copy:"COPY ADDRESS",copied:"Address copied",copyFail:"Please select and copy the address",
+cantWait:"WE CAN'T WAIT TO CELEBRATE WITH YOU!",closing:"Two hearts, two families, one beautiful beginning.",
+alt1:"A Kandyan bride and groom sharing a tender moment",alt2:"A smiling Kandyan bride and groom holding hands",alt3:"A Kandyan bride and groom in wedding dress",altMap:"Map with a location pin",play:"Play music",pause:"Pause music",
+nav:["Envelope","Invitation","Save the date","Poruwa","Location","Invite friends","Farewell"]},
+si:{await:"ආදරණීය ආරාධනයක් ඔබ වෙනුවෙන්...",open:"ආරාධනය විවෘත කරන්න",invTitle:"මංගල ආරාධනය",poruwa:"පෝරුවේ චාරිත්‍ර",dear:"ආදරණීය",
+families:"දෙපාර්ශ්වයේම පවුල්වල ආශිර්වාදය සමඟ",inviteMsg:"අපගේ නව ජීවිත ගමන ආරම්භ කරන මේ සොඳුරු මොහොතට සහභාගී වී අපට ආශිර්වාද කරන මෙන් ඉතා ආදරයෙන් ආරාධනා කරමු.",
+saveDate:"මේ දිනය වෙන් කර තබන්න",pullHint:"අපගේ දිනය බැලීමට පොන්චිය අදින්න",tap:"තට්ටු කරන්න හෝ අදින්න",nakath:"නැකත් වේලාව",days:"දින",hours:"පැය",mins:"මිනිත්තු",secs:"තත්පර",arrived:"සොඳුරු මංගල දිනය එළැඹ ඇත!",gcal:"Google දින දර්ශනයට එක් කරන්න",ics:"දින දර්ශන ගොනුව බාගන්න",
+poruwaMsg:"ඔබගේ ආශිර්වාදය මැද පෝරුව මත අපගේ නව ජීවිතය ආරම්භ කරන මොහොතට එක්වන්න.",lDate:"දිනය",lTime:"වේලාව",lVenue:"ස්ථානය",lDress:"ඇඳුම",lColour:"තේමා වර්ණය",
+location:"උත්සවය පැවැත්වෙන ස්ථානය",mapHint:"Google සිතියමේ ස්ථානය බැලීමට 'මාර්ගය බලන්න' ඔබන්න.",friendsTitle:"මිතුරන්ට ආරාධනා කරන්න",friendsHint:"එක පේළියකට එක නමක් ලියා, පෞද්ගලික සබැඳි සාදන්න.",make:"සබැඳි සාදන්න",send:"WhatsApp හරහා යවන්න",copyLink:"සබැඳිය පිටපත් කරන්න",noNames:"පළමුව නමක් ලියන්න",linkCopied:"සබැඳිය පිටපත් කරන ලදී",inviteText:"අපගේ මංගල උත්සවයට ඔබට ආරාධනා කරමු",soon:"උත්සව ස්ථානය ළඟදීම දන්වනු ලැබේ.",directions:"මාර්ගය බලන්න",copy:"ලිපිනය පිටපත් කරන්න",copied:"ලිපිනය පිටපත් කරන ලදී",copyFail:"ලිපිනය තෝරා පිටපත් කරන්න",
+cantWait:"ඔබ සමඟ මේ සොඳුරු දිනය සැමරීමට අපි බලාපොරොත්තුවෙන් සිටිමු!",closing:"හදවත් දෙකක්, පවුල් දෙකක්, එක් සුන්දර ආරම්භයක්.",
+alt1:"සෙනෙහසින් සිටින උඩරට මනාල යුවළක්",alt2:"අත් අල්ලාගෙන සිනාසෙන උඩරට මනාල යුවළක්",alt3:"මංගල ඇඳුමින් සැරසුණු උඩරට යුවළක්",altMap:"ස්ථාන සලකුණක් සහිත සිතියමක්",play:"සංගීතය වාදනය කරන්න",pause:"සංගීතය නවත්වන්න",
+nav:["ලියුම් කවරය","ආරාධනය","දිනය","පෝරුව","ස්ථානය","මිතුරන්ට ආරාධනා","සමුගැනීම"]}};
+
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+let lang=store.get('wed-lang')||CONFIG.defaultLang;
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const guest=(new URLSearchParams(location.search).get('to')||'').trim().slice(0,60);
+const pick=v=>v?(v[lang]||v.en||v.si||''):'';
+const MONTHS={si:["ජනවාරි","පෙබරවාරි","මාර්තු","අප්‍රේල්","මැයි","ජූනි","ජූලි","අගෝස්තු","සැප්තැම්බර්","ඔක්තෝබර්","නොවැම්බර්","දෙසැම්බර්"],en:["January","February","March","April","May","June","July","August","September","October","November","December"]};
+const DAYS={si:["ඉරිදා","සඳුදා","අඟහරුවාදා","බදාදා","බ්‍රහස්පතින්දා","සිකුරාදා","සෙනසුරාදා"],en:["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"]};
+const target=Date.parse(CONFIG.date+'T'+(CONFIG.time||'00:00')+':00+05:30');
+function dateText(){const [y,m,d]=CONFIG.date.split('-').map(Number),w=DAYS[lang][new Date(Date.UTC(y,m-1,d)).getUTCDay()],mo=MONTHS[lang][m-1];return lang==='en'?`${w}, ${d} ${mo} ${y}`:`${y} ${mo} මස ${d} වන ${w}`}
+function timeText(){if(!CONFIG.time)return'';const [h,m]=CONFIG.time.split(':').map(Number),mm=String(m).padStart(2,'0'),hh=h%12||12;return lang==='en'?`${hh}:${mm} ${h<12?'a.m.':'p.m.'}`:`${h<12?'පෙ.ව.':'ප.ව.'} ${hh}.${mm}`}
+
+const P=(d,f,s,w=1,x='')=>`<path d="${d}" fill="${f||'none'}" stroke="${s||'none'}" stroke-width="${w}" stroke-linecap="round" ${x}/>`;
+/* curling leaf of the liya wela style */
+const leaf=(x,y,r,s=1,f='#8fae98')=>`<g transform="translate(${x} ${y}) rotate(${r}) scale(${s})">${P('M0 0C6-14 22-18 32-10C38-4 34 5 27 3C23 1 24-4 28-4C23-9 14-6 10 0C7 4 3 3 0 0Z',f,'#d8b877',.8)}${P('M3-1C9-8 18-11 26-9','', '#fffcf3',.8)}</g>`;
+const bloom=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})">${[0,72,144,216,288].map(a=>P('M0 0C-7-4-7-13 0-14C8-13 6-4 0 0Z','#fffdf6','#c8a96a',.6,`transform="rotate(${a})"`)).join('')}<circle r="3" fill="#f2cd5c"/></g>`;
+const lotusG=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})">${
+  [[-68,'#b7d9ee'],[68,'#b7d9ee'],[-40,'#d4ebf8'],[40,'#d4ebf8'],[-18,'#eaf5fc'],[18,'#eaf5fc'],[0,'#fffdf6']].map(([a,c])=>P('M0 0C-13-12-11-30 0-42C11-30 13-12 0 0Z',c,'#b8955a',1,`transform="rotate(${a})"`)).join('')
+}${P('M-34 4Q0 18 34 4Q18-4 0 2Q-18-4-34 4Z','#8fae98','#d8b877',.8)}</g>`;
+function vineG(){let s=P('M10 17Q45-3 80 17T150 17T220 17T290 17','','#d8b877',1.4);
+  for(let i=0;i<8;i++){const x=20+i*33,up=i%2;if(i===3||i===4)continue;s+=leaf(x,up?20:14,up?28:-28,.55,up?'#a9c9b2':'#8fae98')}
+  return s+lotusG(150,27,.55)}
+function cornerG(){return P('M4 150C6 80 22 30 70 12S140 6 150 4','','#d8b877',2)+P('M10 100C40 100 62 80 56 58C50 42 30 48 34 62C37 72 50 68 46 60','','#d8b877',1.4)+P('M96 10C100 36 82 56 62 52','','#d8b877',1.4)
+  +leaf(6,135,-55,1.1)+leaf(10,100,-100,1,'#a9c9b2')+leaf(20,62,-25,1.2)+leaf(48,26,20,1.1,'#a9c9b2')+leaf(92,9,25,1)+leaf(120,8,-20,.9,'#a9c9b2')+leaf(34,88,15,.9)+bloom(30,32,1.5)+bloom(78,30,1)+bloom(14,116,1)+lotusG(58,100,.7)}
+const palm=(x,y,s,f=1)=>`<g transform="translate(${x} ${y}) scale(${s*f} ${s})">${P('M0 0C4-30 2-60 14-92','','#7b8f78',6)}${[[-160,1],[-125,1.1],[-60,1.1],[-20,1],[25,.9],[180,.9]].map(([r,k])=>P('M0 0C14-14 34-12 46 4C30-3 16-2 0 0Z','#5f8a6c','',0,`transform="translate(14 -92) rotate(${r}) scale(${k})"`)).join('')}<circle cx="11" cy="-86" r="4" fill="#a98a55"/><circle cx="18" cy="-86" r="4" fill="#a98a55"/></g>`;
+const cloud=(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})" fill="#fff" opacity=".85"><ellipse rx="34" ry="12"/><circle cx="-10" cy="-7" r="13"/><circle cx="10" cy="-10" r="17"/></g>`;
+function landscape(full){return (full?'<rect width="400" height="300" fill="#bfe0f4"/><circle cx="300" cy="66" r="30" fill="#fff6cf"/>':'')
+  +cloud(70,70,1)+cloud(330,110,.8)+cloud(210,42,.6)
+  +P('M0 190Q60 150 120 170Q170 150 205 82Q214 74 222 82Q260 160 310 165Q360 140 400 165V300H0Z','#a9c9d6')
+  +P('M0 205Q80 160 170 205T400 190V300H0Z','#a5c6af')+P('M0 225Q90 195 190 228T400 215M0 243Q110 215 210 246T400 236','','#fffcf3',1.5,'opacity=".55"')
+  +P('M0 250Q100 235 200 252T400 245V300H0Z','#b9dbf0')+P('M40 268h50M160 280h70M270 265h60','','#fff',2)
+  +palm(40,246,1.1)+palm(72,252,.75,-1)+palm(362,242,1,-1)
+  +lotusG(130,283,.55)+lotusG(285,288,.7)+lotusG(215,268,.35)}
+const flame=(x,y)=>P(`M${x} ${y}c-7-8-1-13 0-19c2 6 8 11 0 19z`,'#ffc857','#e89a3c',1);
+const punkaG=()=>[-60,-30,0,30,60].map(a=>P('M0 0C-8-16-6-30 0-40C6-30 8-16 0 0Z','#fff3d0','#b8955a',1,`transform="translate(55 52) rotate(${a})"`)).join('')+leaf(48,55,200,1)+leaf(62,55,-20,1)+P('M36 54h38l-4 10q22 12 16 32q-6 18-31 18t-31-18q-6-20 16-32z','#e3c887','#8c7038',1.5)+P('M26 84q29 14 58 0M28 92q27 14 54 0','','#8c7038',1)+bloom(55,76,.8)+P('M34 114h42l5 6H29z','#c8a96a','#8c7038',1);
+const lampG=()=>P('M26 30v66','','#a8874a',5)+P('M10 108h32l-6-10H16zM12 40q14 16 28 0zM16 66h20','#d9ba74','#8c7038',1.5)+flame(14,40)+flame(26,36)+flame(38,40)+P('M26 30q-8-8 0-14q8 6 0 14z','#c8a96a');
+function garlandG(){let s='';for(let i=0;i<9;i++){const x=i*50;s+=P(`M${x} 6q25 36 50 0`,'','#6f957c',3);for(let j=1;j<5;j++){const t=j/5;s+=bloom(x+50*t,6+72*t*(1-t),.55)}
+  const len=i%2?26:52;s+=P(`M${x} 6v${len}`,'','#c8a96a',1.2);for(let k=14;k<len;k+=12)s+=bloom(x,6+k,.5);s+=leaf(x,6+len,90,.6)}return s}
+/* occasion illustrations */
+const canopy=()=>P('M40 62Q100 40 125 8Q150 40 210 62Z','#b9dbf0','#8c7038',1.5)+P('M40 62q10 12 21 0q11 12 21 0q11 12 22 0q10 12 21 0q11 12 22 0q10 12 21 0q11 12 22 0q10 12 20 0','#fffcf3','#c8a96a',1)+P('M55 66V140M195 66V140','','#a8874a',5)+bloom(125,8,.8);
+const couple=()=>/* faceless silhouettes in ivory and sky blue */`<circle cx="108" cy="92" r="9" fill="#5b4638"/>${P('M94 140q2-36 14-38q13 2 15 38z','#fffcf3','#c8a96a',1.2)}<circle cx="142" cy="93" r="9" fill="#3f332d"/>${P('M126 140q4-34 16-37q13 3 15 37z','#8fb9d6','#8c7038',1.2)}`;
+const base=()=>P('M36 140h178l8 14H28z','#e3c887','#8c7038',1.5)+P('M44 147h162','','#fffcf3',2,'stroke-dasharray="2 7"');
+const ART={
+  poruwa:()=>canopy()+base()+couple()+`<g transform="translate(14 102) scale(.45)">${punkaG()}</g><g transform="translate(188 102) scale(.45)">${punkaG()}</g>`+bloom(55,66)+bloom(195,66),
+  reception:()=>garlandG().replace(/^/,'<g transform="scale(.56)">')+'</g>'+base()+`<g transform="translate(70 34) scale(1)">${punkaG()}</g>`+lotusG(48,136,.7)+lotusG(202,136,.7),
+  home:()=>P('M45 70L125 20L205 70Z','#8fae98','#d8b877',2)+P('M62 70H188V140H62Z','#fffcf3','#c8a96a',1.5)+P('M110 140V100q15-16 30 0v40z','#b9dbf0','#8c7038',1.5)+base()+`<g transform="translate(20 80) scale(.6) translate(0 -5)">${lampG()}</g><g transform="translate(200 80) scale(.6) translate(0 -5)">${lampG()}</g>`+garlandG().replace(/^/,'<g transform="translate(62 68) scale(.28)">')+'</g>',
+  ring:()=>`<circle cx="107" cy="95" r="32" fill="none" stroke="#c8a96a" stroke-width="7"/><circle cx="145" cy="95" r="32" fill="none" stroke="#b08f4c" stroke-width="7"/>`+P('M95 62l12-14l12 14l-12 9z','#eaf5fc','#7aa9c4',1.5)+lotusG(125,152,1)+leaf(60,130,200,1.2)+leaf(190,130,-20,1.2),
+  lamp:()=>`<g transform="translate(99 30)">${lampG()}</g>`+base()+lotusG(65,135,.8)+lotusG(185,135,.8)+bloom(70,60,1.4)+bloom(180,55,1.4)
+};
+const VIEW={lotus:['-45 -46 90 62',()=>lotusG(0,0)],vine:['0 0 300 34',vineG],corner:['0 0 160 160',cornerG],
+  scenery:['0 40 400 260',()=>landscape(false),'xMidYMax slice'],garden:['0 0 400 300',()=>landscape(true)
+    +`<g transform="translate(130 137) scale(.55)">${canopy()}${base()}${lampG().replace(/^/,'<g transform="translate(98 34)">')}</g></g>`,'xMidYMid slice'],
+  punkalasa:['0 0 110 122',punkaG],lamp:['0 0 52 112',lampG],garland:['0 0 450 70',garlandG,'xMidYMin slice']};
+
+
+VIEW.poruwa=['0 0 250 165',ART.poruwa];
+$$('svg[data-art]').forEach(el=>{const [vb,fn]=VIEW[el.dataset.art];el.setAttribute('viewBox',vb);el.setAttribute('aria-hidden','true');el.innerHTML=fn()});
+$('#envArt').innerHTML=`<g transform="translate(1 75) scale(.14 -.14)">${cornerG()}</g><g transform="translate(99 75) scale(-.14 -.14)">${cornerG()}</g>${lotusG(50,70,.22)}`;
+/* repeating leaf vine for the page borders */
+const vineSvg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 30 150">${P('M8 0C20 25 20 50 8 75S-4 125 8 150','','#d8b877',1.5)}${leaf(14,28,-38,.55)}${leaf(12,52,32,.5,'#a9c9b2')}${leaf(4,102,-30,.6,'#a9c9b2')}${leaf(4,124,40,.5)}${bloom(16,76,.55)}</svg>`;
+document.documentElement.style.setProperty('--vine',`url("data:image/svg+xml,${encodeURIComponent(vineSvg)}")`);
+
+/* navigation */
+const IDS=['cover','invite','date','poruwa','place','friends','end'];
+const ICONS=['M3 6h18v13H3zM3 7l9 7 9-7','M12 20C5 15 3 12 3 9a4.5 4.5 0 019-1 4.5 4.5 0 019 1c0 3-2 6-9 11z','M4 6h16v14H4zM4 10h16M8 3v5M16 3v5','M3 10l9-7 9 7M6 10v11M18 10v11M3 21h18','M12 21s-7-7-7-12a7 7 0 0114 0c0 5-7 12-7 12zM12 11.5a2.5 2.5 0 100-5 2.5 2.5 0 000 5z','M9 11a4 4 0 100-8 4 4 0 000 8zM2 21c0-8 14-8 14 0M19 8v6M16 11h6','M4 21V4M4 5h13l-2 4 2 4H4'];
+$('#nav').innerHTML=IDS.map((id,i)=>`<button data-to="${id}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${ICONS[i]}"/></svg></button>`).join('');
+$$('#nav button').forEach(b=>b.onclick=()=>{
+  if(b.dataset.to==='cover'){$('#env').classList.remove('open');$('#cover').classList.remove('gone','opening');$('#main').inert=true;document.body.classList.add('locked');$('#nav').classList.remove('show');return}
+  $('#'+b.dataset.to).scrollIntoView({behavior:still?'auto':'smooth'})});
+const spy=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)$$('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.to===e.target.id))}),{rootMargin:'-45% 0px -50% 0px'});
+$$('section').forEach(s=>spy.observe(s));
+const rev=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');rev.unobserve(e.target)}}),{threshold:.02});
+
+/* music */
+const song=$('#song'),mbtn=$('#music');let fade;
+function play(){song.volume=0;const p=song.play();if(p)p.then(()=>{clearInterval(fade);fade=setInterval(()=>{song.volume=Math.min(.8,song.volume+.04);if(song.volume>=.8)clearInterval(fade)},150)}).catch(()=>{})}
+function syncMusic(){const on=!song.paused;mbtn.classList.toggle('playing',on);mbtn.setAttribute('aria-pressed',on);mbtn.setAttribute('aria-label',T[lang][on?'pause':'play'])}
+song.onplay=song.onpause=syncMusic;
+mbtn.onclick=()=>{if(song.paused){store.set('wed-music','on');play()}else{clearInterval(fade);song.pause();store.set('wed-music','off')}};
+
+let opening=false;
+$('#openBtn').onclick=()=>{
+  if(opening)return;opening=true;
+  if(song.paused&&store.get('wed-music')!=='off')play();
+  mbtn.classList.add('show');$('#env').classList.add('open');$('#cover').classList.add('opening');
+  setTimeout(()=>burst(innerWidth/2,innerHeight*.45,'petal',60),still?0:800);
+  setTimeout(()=>{$('#cover').classList.add('gone');$('#main').inert=false;document.body.classList.remove('locked');$('#nav').classList.add('show');scrollTo({top:0,behavior:'instant'});$$('.reveal').forEach(e=>rev.observe(e));opening=false},still?100:3100);
+};
+
+/* date scroll */
+let startY=null;const pull=$('#pull');
+function unroll(){$('#scroll').classList.add('unrolled');burst(innerWidth/2,innerHeight*.4,'confetti',70);burst(innerWidth/2,innerHeight*.3,'petal',24)}
+pull.onclick=unroll;
+pull.onpointerdown=e=>{startY=e.clientY;pull.setPointerCapture(e.pointerId)};
+pull.onpointermove=e=>{if(startY===null)return;const d=Math.max(0,Math.min(50,e.clientY-startY));pull.style.translate=`0 ${d}px`;if(d>=40){startY=null;pull.style.translate='';unroll()}};
+pull.onpointerup=pull.onpointercancel=()=>{startY=null;pull.style.translate=''};
+
+/* countdown and calendar */
+function tick(){let s=Math.max(0,Math.floor((target-Date.now())/1000));$('#arrived').hidden=s>0;
+  $('#cd').textContent=Math.floor(s/86400);$('#ch').textContent=String(Math.floor(s/3600)%24).padStart(2,'0');$('#cm').textContent=String(Math.floor(s/60)%60).padStart(2,'0');$('#cs').textContent=String(s%60).padStart(2,'0')}
+setInterval(tick,1000);
+const stamp=ms=>new Date(ms).toISOString().replace(/[-:]|\.\d{3}/g,'');
+function cal(){const day=CONFIG.date.replace(/-/g,''),next=new Date(Date.parse(CONFIG.date+'T00:00:00Z')+864e5).toISOString().slice(0,10).replace(/-/g,'');
+  return{a:CONFIG.time?stamp(target):day,b:CONFIG.time?stamp(target+6*36e5):next,title:T[lang].invTitle+' - '+T[lang].poruwa,loc:[pick(CONFIG.venue.name),pick(CONFIG.venue.address)].filter(Boolean).join(', ')}}
+$('#ics').onclick=()=>{const c=cal(),v=CONFIG.time?'':';VALUE=DATE',x=s=>s.replace(/[\\;,]/g,'\\$&');
+  const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Wedding//EN','BEGIN:VEVENT','UID:'+c.a+'@wedding','DTSTAMP:'+stamp(Date.now()),'DTSTART'+v+':'+c.a,'DTEND'+v+':'+c.b,'SUMMARY:'+x(c.title),'LOCATION:'+x(c.loc),'END:VEVENT','END:VCALENDAR'].join('\r\n');
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([ics],{type:'text/calendar'}));a.download='wedding.ics';document.body.append(a);a.click();a.remove()};
+
+/* location */
+let tt;const toast=m=>{const e=$('#toast');e.textContent=m;e.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('show'),2500)};
+$('#copy').onclick=async()=>{const a=pick(CONFIG.venue.address);try{await navigator.clipboard.writeText(a);toast(T[lang].copied)}catch(e){const t=document.createElement('textarea');t.value=a;document.body.append(t);t.select();const ok=document.execCommand('copy');t.remove();toast(T[lang][ok?'copied':'copyFail'])}};
+
+if(guest){$('#friends').remove();$('#nav [data-to=friends]').remove();IDS.splice(IDS.indexOf('friends'),1)}
+$('#friendNames')&&($('#friendNames').value=store.get('wed-guests')||'');
+function friendLinks(){
+  const box=$('#friendNames');if(!box)return;store.set('wed-guests',box.value);const L=T[lang];
+  $('#friendList').replaceChildren(...box.value.split('\n').map(n=>n.trim().slice(0,60)).filter(Boolean).map(name=>{
+    const u=new URL(CONFIG.siteUrl);u.searchParams.set('to',name);
+    const li=document.createElement('li'),b=document.createElement('strong'),row=document.createElement('div'),w=document.createElement('a'),c=document.createElement('button');
+    b.textContent=name;row.className='row';w.className='btn';w.textContent=L.send;w.target='_blank';w.rel='noopener';
+    w.href='https://wa.me/?text='+encodeURIComponent(L.dear+' '+name+', '+L.inviteText+': '+u.href);
+    c.textContent=L.copyLink;c.onclick=()=>navigator.clipboard.writeText(u.href).then(()=>toast(L.linkCopied),()=>{const p=document.createElement('p');p.textContent=u.href;li.append(p)});
+    row.append(w,c);li.append(b,row);return li}));
+}
+$('#makeLinks')&&($('#makeLinks').onclick=()=>{if(!$('#friendNames').value.trim())return toast(T[lang].noNames);friendLinks()});
+function setLang(l){
+  lang=l;store.set('wed-lang',l);document.documentElement.lang=l;const L=T[l];
+  const set=(e,v)=>{e.textContent=v;e.hidden=!v};
+  $$('[data-i]').forEach(e=>{if(e.id!=='arrived')e.textContent=L[e.dataset.i]});
+  $$('[data-guest]').forEach(e=>set(e,guest?L.dear+' '+guest:''));
+  $$('[data-d]').forEach(e=>e.textContent=dateText());
+  $$('[data-time]').forEach(e=>set(e,CONFIG.time?L.nakath+': '+timeText():''));
+  $$('[data-f]').forEach(e=>set(e,pick(e.dataset.f.split('.').reduce((o,k)=>o[k],CONFIG))));
+  $$('[data-parents]').forEach(e=>{const p=CONFIG[e.dataset.parents],n=[pick(p.father),pick(p.mother)].filter(Boolean).join(l==='en'?' and ':' සහ ');
+    set(e,n?(l==='en'?(e.dataset.parents==='groom'?'Son of ':'Daughter of '):'දෙමාපියන්: ')+n:'')});
+  const g=pick(CONFIG.groom.name),b=pick(CONFIG.bride.name);
+  $('#names').hidden=!(g||b);set($('#couple'),[g,b].filter(Boolean).join(' & '));
+  $('#details').replaceChildren(...[['lDate',dateText()],['lTime',timeText()],['lVenue',pick(CONFIG.venue.name)],['lDress',pick(CONFIG.dress)],['lColour',pick(CONFIG.colour)]]
+    .filter(r=>r[1]).flatMap(r=>{const t=document.createElement('dt'),d=document.createElement('dd');t.textContent=L[r[0]];d.textContent=r[1];return[t,d]}));
+  const hasPlace=pick(CONFIG.venue.name)||pick(CONFIG.venue.address)||CONFIG.mapsUrl;
+  $('#soon').hidden=!!hasPlace;$('#mapHint').hidden=!CONFIG.mapsUrl||!!pick(CONFIG.venue.name);$('#dir').hidden=!CONFIG.mapsUrl;if(CONFIG.mapsUrl)$('#dir').href=CONFIG.mapsUrl;$('#copy').hidden=!pick(CONFIG.venue.address);
+  const c=cal();$('#gcal').href='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(c.title)+'&dates='+c.a+'/'+c.b+'&location='+encodeURIComponent(c.loc);
+  $$('[data-alt]').forEach(e=>e.setAttribute(e.tagName==='IMG'?'alt':'aria-label',L[e.dataset.alt]));
+  $$('#lang button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.lang===l));
+  $$('#nav button').forEach(x=>x.setAttribute('aria-label',L.nav[['cover','invite','date','poruwa','place','friends','end'].indexOf(x.dataset.to)]));
+  $$('[data-label]').forEach(e=>e.setAttribute('aria-label',L[e.dataset.label]));if($('#friendList')&&$('#friendList').children.length)friendLinks();
+  document.title=L.invTitle;syncMusic();
+}
+$$('#lang button').forEach(b=>b.onclick=()=>setLang(b.dataset.lang));
+
+/* snow, petals, confetti */
+const cv=$('#snow'),cx=cv.getContext('2d');let W,H,bits=[];
+function size(){const r=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*r;cv.height=H*r;cx.setTransform(r,0,0,r,0,0)}
+addEventListener('resize',size);size();
+const rnd=(a,b)=>a+Math.random()*(b-a);
+/* snow sprinkles: fine dots, twinkling sparkles and a few little snowflakes */
+function sprite(kind){const c=document.createElement('canvas');c.width=c.height=48;const g=c.getContext('2d');g.translate(24,24);g.fillStyle=g.strokeStyle='#fff';
+  if(kind===0){const r=g.createRadialGradient(0,0,0,0,0,22);r.addColorStop(0,'#fff');r.addColorStop(.45,'#ffffffdd');r.addColorStop(1,'#ffffff00');g.fillStyle=r;g.beginPath();g.arc(0,0,22,0,7);g.fill()}
+  else if(kind===1){g.beginPath();g.moveTo(0,-23);g.quadraticCurveTo(3,-3,23,0);g.quadraticCurveTo(3,3,0,23);g.quadraticCurveTo(-3,3,-23,0);g.quadraticCurveTo(-3,-3,0,-23);g.fill()}
+  else{g.lineWidth=3;g.lineCap='round';for(let i=0;i<6;i++){g.rotate(Math.PI/3);g.beginPath();g.moveTo(0,0);g.lineTo(0,-21);g.moveTo(-6,-18);g.lineTo(0,-12);g.lineTo(6,-18);g.stroke()}}
+  return c}
+const SPR=[sprite(0),sprite(1),sprite(2)];
+const flakes=still?[]:Array.from({length:Math.max(230,Math.min(420,Math.round(innerWidth/3)))},(_,i)=>{const k=i%10<7?0:i%10<9?1:2;
+  return{k,x:rnd(0,1),y:rnd(0,1),s:k===0?rnd(2.5,6):k===1?rnd(5,11):rnd(8,14),v:rnd(.45,1.5),p:rnd(0,7),o:rnd(.45,.95)}});
+function burst(x,y,kind,n){if(still)return;const col=kind==='petal'?['#fffdf6','#f7d9e3','#f3dfae','#cdeadb']:['#d8b877','#f3dfae','#fff1c4','#a8854a'];
+  for(let i=0;i<n;i++)bits.push({x,y,vx:rnd(-4,4),vy:rnd(-7,1),a:rnd(0,6),s:rnd(4,9),c:col[i%4],kind,life:rnd(130,230)})}
+function frame(){cx.clearRect(0,0,W,H);
+  for(const f of flakes){f.y+=f.v/H;f.p+=.016;if(f.y>1.02){f.y=-.02;f.x=Math.random()}
+    cx.globalAlpha=f.k===1?f.o*(.35+.65*Math.abs(Math.sin(f.p*3))):f.o;
+    const x=f.x*W+Math.sin(f.p)*16,y=f.y*H;
+    if(f.k===2){cx.save();cx.translate(x,y);cx.rotate(f.p);cx.drawImage(SPR[2],-f.s/2,-f.s/2,f.s,f.s);cx.restore()}else cx.drawImage(SPR[f.k],x-f.s/2,y-f.s/2,f.s,f.s)}
+  bits=bits.filter(b=>--b.life>0&&b.y<H+20);
+  for(const b of bits){b.vy=Math.min(b.vy+.12,b.kind==='petal'?1.4:2.6);b.vx*=.98;b.x+=b.vx+Math.sin(b.a)*.6;b.y+=b.vy;b.a+=.07;
+    cx.save();cx.globalAlpha=Math.min(1,b.life/50);cx.translate(b.x,b.y);cx.rotate(b.a);cx.fillStyle=b.c;cx.beginPath();b.kind==='petal'?cx.ellipse(0,0,b.s,b.s*.55,0,0,7):cx.rect(-b.s/2,-b.s/4,b.s,b.s/2);cx.fill();cx.restore()}
+  cx.globalAlpha=1;requestAnimationFrame(frame)}
+if(!still)requestAnimationFrame(frame);
+setLang(lang);tick();
+</script>
+</body>
+</html>
